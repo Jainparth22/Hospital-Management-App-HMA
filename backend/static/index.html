@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Demo General Hospital | Demo project</title>
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <!-- Main project CSS (dark / glassy theme) -->
+  <link rel="stylesheet" href="/static/main.css">
+
+  <!-- PWA manifest -->
+  <link rel="manifest" href="/static/manifest.json">
+
+  <!-- Optional icons (you’ll add the PNGs later) -->
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/static/icons/icon-512.png">
+</head>
+<body>
+
+  <!-- NAVBAR (pure static, no Flask) -->
+  <section id="navbar">
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="#hero">Demo General Hospital</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarsMain" aria-controls="navbarsMain"
+                aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarsMain">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+           <li class="nav-item">
+            <a id="nav-login" class="nav-link" href="#portal">Login</a>
+          </li>
+          <li class="nav-item">
+            <a id="nav-logout" class="nav-link" href="#" style="display:none">Logout</a>
+          </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </section>
+
+  <!-- ===================== LANDING PAGE SECTIONS ===================== -->
+
+  <!-- HERO -->
+  <section id="hero" class="bg-light py-5 border-bottom">
+    <div class="container text-center py-4">
+      <h1 class="display-5 fw-bold mb-2">Demo General Hospital</h1>
+      <p class="lead text-muted mb-2">Hospital management demo</p>
+      <p class="small text-muted mb-4">A course project. The hospital is fictional, the services described are illustrative, and payments are simulated. Do not enter real medical data.</p>
+      <div class="mt-2">
+        <a href="#portal" class="btn btn-primary btn-lg me-2"
+           onclick="localStorage.removeItem('hms_want_register');">
+          Login
+        </a>
+        <a href="#portal"
+           class="btn btn-outline-primary btn-lg"
+           onclick="localStorage.setItem('hms_want_register','1');">
+          Patient Sign Up
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="container my-5 text-center">
+    <h2 class="fw-bold mb-3">About Demo General Hospital</h2>
+    <p class="text-muted mx-auto mb-0" style="max-width: 720px;">
+      A fictional hospital used to show how patients book appointments, how doctors manage
+      availability and treatments, and how an administrator runs the system.
+    </p>
+  </section>
+
+  <!-- SPECIALTIES -->
+  <section id="specialties" class="bg-light py-5">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-4">Specialties</h2>
+      <div class="row g-4 text-center">
+        <div class="col-6 col-md-3">
+          <div class="p-3 border rounded-3 h-100">
+            <h5>General Medicine</h5>
+            <p class="small text-muted mb-0">Primary care & chronic disease.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="p-3 border rounded-3 h-100">
+            <h5>Cardiology</h5>
+            <p class="small text-muted mb-0">Digital ECG, echo, telemetry.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="p-3 border rounded-3 h-100">
+            <h5>Orthopedics</h5>
+            <p class="small text-muted mb-0">Trauma & sports injuries.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="p-3 border rounded-3 h-100">
+            <h5>Neurology</h5>
+            <p class="small text-muted mb-0">EEG & neuro diagnostics.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACILITIES & TECHNOLOGY -->
+  <section id="facilities" class="container my-5">
+    <h2 class="fw-bold mb-4 text-center">Facilities & Technology</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <h5>Digital EMR</h5>
+            <p class="text-muted small mb-0">Paperless records, e-prescriptions, secure audit trails.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <h5>AI-Assisted Diagnostics</h5>
+            <p class="text-muted small mb-0">ML-based anomaly detection supports clinical decisions.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <h5>Smart ICU</h5>
+            <p class="text-muted small mb-0">IoT vitals, closed-loop alerts, medication safety checks.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUALITY & PATIENT SAFETY -->
+  <section id="quality" class="container my-5">
+    <h2 class="fw-bold mb-3 text-center">Quality & Patient Safety</h2>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="p-4 border rounded-3 h-100">
+          <h5>Clinical Governance</h5>
+          <ul class="small text-muted mb-0">
+            <li>WHO surgical safety checklist compliance.</li>
+            <li>Medication reconciliation at admission & discharge.</li>
+            <li>Sepsis early-warning triggers and escalation pathways.</li>
+            <li>Hand hygiene audits and antimicrobial stewardship.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="p-4 border rounded-3 h-100">
+          <h5>Data & Security</h5>
+          <ul class="small text-muted mb-0">
+            <li>Role-based access for admins, doctors and patients.</li>
+            <li>Ownership checks on appointments and exports.</li>
+            <li>Passwords stored as salted hashes.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIAGNOSTICS & LAB -->
+  <section id="diagnostics" class="bg-light py-5">
+    <div class="container">
+      <h2 class="fw-bold mb-4 text-center">Diagnostics & Laboratory</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="p-3 border rounded-3 h-100">
+            <h5>Radiology</h5>
+            <p class="small text-muted mb-0">
+              Digital X-ray, ultrasound, CT (referral-based), image archiving.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-3 border rounded-3 h-100">
+            <h5>Pathology</h5>
+            <p class="small text-muted mb-0">
+              Automated analyzers: CBC, LFT, KFT, thyroid panel.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-3 border rounded-3 h-100">
+            <h5>Point-of-Care</h5>
+            <p class="small text-muted mb-0">
+              ECG, glucometer, ABG (as applicable), rapid tests.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CSR & COMMUNITY -->
+  <section id="community" class="container my-5">
+    <h2 class="fw-bold mb-3 text-center">Community & CSR</h2>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="p-4 border rounded-3 h-100">
+          <h5>Health Camps</h5>
+          <p class="small text-muted mb-0">
+            Periodic screening for hypertension, diabetes, and anemia in nearby communities.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="p-4 border rounded-3 h-100">
+          <h5>Public Education</h5>
+          <p class="small text-muted mb-0">
+            Workshops on first-aid, nutrition, sanitation, and infection prevention.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq-section" class="bg-light py-5">
+    <div class="container">
+      <h2 class="fw-bold mb-3 text-center">Frequently Asked Questions</h2>
+      <div class="accordion" id="faq">
+        <!-- q1 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="q1">
+            <button class="accordion-button" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#a1">
+              Do you accept walk-in patients?
+            </button>
+          </h2>
+          <div id="a1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+            <div class="accordion-body small text-muted">
+              Yes. For emergencies, proceed to ER. For OPD, walk-ins are accepted but appointments reduce wait time.
+            </div>
+          </div>
+        </div>
+
+        <!-- q2 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="q2">
+            <button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#a2">
+              Is there 24×7 pharmacy and lab?
+            </button>
+          </h2>
+          <div id="a2" class="accordion-collapse collapse" data-bs-parent="#faq">
+            <div class="accordion-body small text-muted">
+              Pharmacy is 24×7. Lab sample collection is 24×7; some specialized tests are batch processed.
+            </div>
+          </div>
+        </div>
+
+        <!-- q3 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="q3">
+            <button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#a3">
+              Do you provide ambulance services?
+            </button>
+          </h2>
+          <div id="a3" class="accordion-collapse collapse" data-bs-parent="#faq">
+            <div class="accordion-body small text-muted">
+              This is a demo, so no ambulance service exists.
+            </div>
+          </div>
+        </div>
+
+        <!-- q4 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="q4">
+            <button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#a4">
+              What documents are required for admission?
+            </button>
+          </h2>
+          <div id="a4" class="accordion-collapse collapse" data-bs-parent="#faq">
+            <div class="accordion-body small text-muted">
+              Valid ID, previous prescriptions/reports, insurance/TPA card (if applicable),
+              and a consent form signed by the patient or guardian.
+            </div>
+          </div>
+        </div>
+
+        <!-- q5 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="q5">
+            <button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#a5">
+              Do you support cashless insurance?
+            </button>
+          </h2>
+          <div id="a5" class="accordion-collapse collapse" data-bs-parent="#faq">
+            <div class="accordion-body small text-muted">
+              Yes, with select TPAs/insurers. Pre-authorization is required. For others,
+              we provide itemized bills for reimbursement.
+            </div>
+          </div>
+        </div>
+
+        <!-- q6 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="q6">
+            <button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#a6">
+              What is the visiting policy?
+            </button>
+          </h2>
+          <div id="a6" class="accordion-collapse collapse" data-bs-parent="#faq">
+            <div class="accordion-body small text-muted">
+              Two visitors per patient during visiting hours. ICU has restricted access;
+              consult the nurse station for timing.
+            </div>
+          </div>
+        </div>
+
+        <!-- q7 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="q7">
+            <button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#a7">
+              How are patient records handled?
+            </button>
+          </h2>
+          <div id="a7" class="accordion-collapse collapse" data-bs-parent="#faq">
+            <div class="accordion-body small text-muted">
+              Records are stored in a secure EMR. Access is role-based and audited.
+              Patients can request copies with a valid ID.
+            </div>
+          </div>
+        </div>
+
+        <!-- q8 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="q8">
+            <button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#a8">
+              Do you have teleconsultation for follow-ups?
+            </button>
+          </h2>
+          <div id="a8" class="accordion-collapse collapse" data-bs-parent="#faq">
+            <div class="accordion-body small text-muted">
+              Yes, for stable cases at the doctor’s discretion. Emergency symptoms require an in-person visit.
+            </div>
+          </div>
+        </div>
+
+        <!-- q9 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="q9">
+            <button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#a9">
+              What payment modes are accepted?
+            </button>
+          </h2>
+          <div id="a9" class="accordion-collapse collapse" data-bs-parent="#faq">
+            <div class="accordion-body small text-muted">
+              UPI, cards, net banking, and cash. For surgery deposits, digital modes are preferred.
+            </div>
+          </div>
+        </div>
+
+        <!-- q10 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="q10">
+            <button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#a10">
+              How can I provide feedback or file a grievance?
+            </button>
+          </h2>
+          <div id="a10" class="accordion-collapse collapse" data-bs-parent="#faq">
+            <div class="accordion-body small text-muted">
+              Use the feedback form at the front desk or email the admin office.
+              Serious issues are escalated within 48 hours.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VUE PORTAL / DASHBOARDS ===================== -->
+  <section id="portal" class="border-top">
+    <div class="container">
+      <div id="app" class="py-3"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="project-footer py-4 mt-5 border-top">
+  <div class="container text-center small">
+
+    <h6 class="fw-bold text-uppercase mb-1" style="letter-spacing:1px;">
+      Hospital Management System — V2
+    </h6>
+
+    <p class="text-muted mb-2">
+      A modern healthcare operations platform built for speed, accuracy, and simplicity.
+    </p>
+
+    <div class="row justify-content-center text-muted mb-3">
+      <div class="col-md-4">
+        <p class="mb-1">
+          <strong>Developer:</strong> Parth Jain
+        </p>
+      </div>
+
+      <div class="col-md-4 mt-3 mt-md-0">
+        <p class="mb-1">
+          <strong>Project:</strong> MAD-II Submission · IIT Madras BS
+        </p>
+        <p class="mb-1">
+          <strong>Term:</strong> September 2025
+        </p>
+        <p class="mb-0">
+          <strong>Stack:</strong> Flask · SQLAlchemy · Vue 3 · SQLite · Bootstrap 5
+        </p>
+      </div>
+    </div>
+
+    <hr class="border-secondary" style="opacity:0.2;">
+
+    <p class="mb-0 text-muted">
+      Demo General Hospital is a fictional name used for demonstration.
+    </p>
+
+  </div>
+</footer>
+
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Vue 3 (global build) -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+  <!-- Axios -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  
+  <!-- ===================== SCRIPTS ===================== -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Your Vue SPA (login + dashboards) -->
+  <script type="module" src="/static/app.js"></script>
+
+  <!-- Service worker registration -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register("/sw.js")
+          .then(reg => console.log("Service worker registered:", reg.scope))
+          .catch(err => console.error("Service worker registration failed:", err));
+      });
+    }
+  </script>
+</body>
+</html>
