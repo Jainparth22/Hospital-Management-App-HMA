@@ -1,0 +1,35 @@
+# Web app, Redis, Celery worker and scheduler.
+#   set SECRET_KEY, JWT_SECRET_KEY and ADMIN_PASSWORD first, then: docker compose up --build
+x-app: &app
+  build: .
+  environment:
+    SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY}
+    JWT_SECRET_KEY: ${JWT_SECRET_KEY:?set JWT_SECRET_KEY}
+    ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD}
+    REDIS_URL: redis://redis:6379/0
+    CELERY_BROKER_URL: redis://redis:6379/0
+    CELERY_RESULT_BACKEND: redis://redis:6379/0
+    MAIL_SERVER: ${MAIL_SERVER:-}
+    MAIL_USERNAME: ${MAIL_USERNAME:-}
+    MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+    MAIL_DEFAULT_SENDER: ${MAIL_DEFAULT_SENDER:-}
+  volumes: ["app-data:/data"]
+  depends_on: [redis]
+services:
+  redis:
+    image: redis:7-alpine
+  web:
+    <<: *app
+    ports: ["127.0.0.1:5000:5000"]
+  worker:
+    <<: *app
+    command: ["celery", "-A", "backend.celery_app.celery", "worker", "--loglevel=info", "--concurrency=2"]
+    healthcheck: {disable: true}
+    depends_on: [redis, web]
+  beat:
+    <<: *app
+    command: ["celery", "-A", "backend.celery_app.celery", "beat", "--loglevel=info", "--schedule=/data/beat-schedule"]
+    healthcheck: {disable: true}
+    depends_on: [redis, web]
+volumes:
+  app-data:
