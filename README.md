@@ -1,14 +1,6 @@
-<hr>
-
-**Student:** Parth Jain &nbsp;|&nbsp; **IITM ID:** 23f2003877 &nbsp;|&nbsp; **VIT ID:** 23bce10156  
-**Programme:** IIT Madras BS in Data Science & Applications  
-**Course:** Application Development II (MAD-II)
-
----
-
 # Hospital Management System — V2
 
-*A full-stack healthcare operations platform built for the MAD-II Submission (IIT Madras BS Degree Programme).*
+*A full-stack, role-based hospital appointment system.*
 
 ---
 
@@ -307,7 +299,7 @@ pytest -q -rs
 
 - No default passwords or signing keys. The admin is created once and never overwritten.
 - Debug mode is off and the server listens on localhost unless configured otherwise.
-- This is a course project with a SQLite database. It has not been load tested or deployed, and must not hold real personal data.
+- This is a demonstration project with a SQLite database. It has not been load tested or deployed, and must not hold real personal data.
 
 **Payments are simulated** and the fee is set by the server. Appointment booking locks the doctor and patient records so simultaneous requests cannot double-book.
 
