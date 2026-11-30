@@ -504,7 +504,7 @@ const Patient = {
             <div>
               <h6 class="mb-0">Payment gateway (dummy)</h6>
               <small class="text-muted">
-                This is a simulated payment screen for the MAD-II project. No real money is involved.
+                This is a simulated payment screen. No real money is involved.
               </small>
             </div>
             <button class="btn btn-sm btn-outline-light" @click="closePaymentModal">Close</button>

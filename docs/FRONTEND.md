@@ -4,12 +4,11 @@
 
 # HMS V2 – Frontend Architecture & Implementation Guide
 
-**Modern Application Development II — Project Documentation (Frontend)**
+**Project documentation (frontend)**
 
 This document explains the **complete frontend architecture** of the Hospital Management System V2.
 It covers **how the UI works**, **how it integrates with backend APIs**, **how routing/state/auth works**, and **how PWA + caching + service workers** are implemented.
 
-This is the file you show during viva to prove you understand the structure.
 
 ---
 

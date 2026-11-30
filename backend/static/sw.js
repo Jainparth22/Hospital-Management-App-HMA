@@ -1,4 +1,4 @@
-const CACHE_NAME = "hms-shell-v8";
+const CACHE_NAME = "hms-shell-v9";
 
 const ASSETS = [
   "/",
